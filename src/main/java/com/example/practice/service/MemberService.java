@@ -16,8 +16,9 @@ public class MemberService {
 	private final MemberMapper memberMapper;
 	
 	// 회원가입처리
-	// 반환값 : true -> 가입 성공 / false -> 아이디 중복
+	// 반환값 :  true -> 가입 성공 / false -> 아이디 중복
 	public boolean join(MemberDTO memberDTO) {
+		
 		// 1) 아이디 중복 확인 - DB에서 동일한 아이디 조회
 		MemberDTO existMember = memberMapper.findByLoginId(memberDTO.getMemberLoginId());
 		
@@ -29,7 +30,7 @@ public class MemberService {
 		// 3) 중복이 없으면 DB에 저장
 		memberMapper.join(memberDTO);
 		
-		//4) 저장 성공 - true 반환
+//		4) 저장 성공 - true 반환
 		return true;
 	}
 	
@@ -45,7 +46,7 @@ public class MemberService {
 		}
 		
 //		3) 비밀번호 비교 - 입력한 비밀번호 vs DB에 저장된 비밀번호
-		if(!findMember.getMemberPwd().equals(memberDTO.getMemberPwd())){
+		if(!findMember.getMemberPwd().equals(memberDTO.getMemberPwd())) {
 //			비밀번호 불일치 -> null 반환(로그인 실패)
 			return null;
 		}
@@ -53,4 +54,5 @@ public class MemberService {
 //		4) 아이디, 비밀번호 모두 일치 -> 회원 정보 반환(로그인 성공)
 		return findMember;
 	}
+	
 }

@@ -12,8 +12,8 @@ public class PostDTO {
 	private String postTitle;
 	private String postContent;
 	private String postImg;	// DB에 저장할 파일 경로(ex: /uploads/test.jpg)<-C드라이브
-	private int postRAting;	// 별점
-	private String postCreateAt;
+	private int postRating;	// 별점
+	private String postCreatedAt;
 	private String postUpdatedAt;
 	
 //	------------------------

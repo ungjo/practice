@@ -4,14 +4,14 @@
     "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
     
 <mapper namespace="com.example.practice.mapper.MemberMapper">
-	<!-- 회원 가입 -->
+	<!--회원 가입-->
 	<insert id="join" parameterType="com.example.practice.dto.MemberDTO">
 		INSERT INTO MEMBER(MEMBER_LOGINID, MEMBER_PWD, MEMBER_NAME, MEMBER_EMAIL)
 		VALUES(#{memberLoginId}, #{memberPwd}, #{memberName}, #{memberEmail})
 	</insert>
 	
-	<!-- 아이디 중복 확인 -->
-	<select id='findByLoginId' parameterType="String" resultType="com.example.practice.dto.MemberDTO">
+	<!--아이디 중복 확인-->
+	<select id="findByLoginId" parameterType="String" resultType="com.example.practice.dto.MemberDTO">
 		SELECT * FROM MEMBER WHERE MEMBER_LOGINID = #{memberLoginId}
 	</select>
 </mapper>

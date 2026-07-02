@@ -1,7 +1,12 @@
 package com.example.practice.controller;
 
-import org.springframework.stereotype.Controller;
+import java.util.List;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import com.example.practice.dto.PostDTO;
 import com.example.practice.service.PostService;
 
 import lombok.RequiredArgsConstructor;
@@ -10,5 +15,17 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class MainController {
 	
-//	private final PostService postService;
+	private final PostService postService;
+	
+	@GetMapping("/")
+	public String main(Model model) {
+		
+//		DB에서 전체 게시글 목록 조회
+		List<PostDTO> postList = postService.findAll();
+		
+//		main.html에서 ${postList}로 꺼내서 사용
+		model.addAttribute("postList", postList);
+		
+		return "main";	//위의 내용들을 가지고 templates의 main.html로 감
+	}
 }

@@ -8,6 +8,7 @@ import com.example.practice.dto.PostDTO;
 
 @Mapper
 public interface PostMapper {
+	
 //	게시글 작성(INSERT)
 	void write(PostDTO postDTO);
 	
@@ -16,4 +17,8 @@ public interface PostMapper {
 	
 //	게시글 상세 조회
 	PostDTO findById(int postId);
+	
+//	게시글 수정 - 제목, 내용, 별점
+	void update(PostDTO postDTO);
+	
 }

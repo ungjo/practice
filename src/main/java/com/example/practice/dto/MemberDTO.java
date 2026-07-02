@@ -15,8 +15,9 @@ public class MemberDTO {
 	private String memberProfileImg;
 	private String memberRole;	// 기본값 : USER
 	private String memberStatus;	// 기본값 active
-	private String memberCreatedAt;	
-//	DB에는 없는 필드 - 비밀번호 확인용으로만 사용
+	private String memberCreatedAt;
+	
+//	DB에 없는 필드 - 비밀번호 확인용으로만 사용
 //	사용자가 비밀번호를 두번 입력했을 때 두번째 값을 받는 임시 보관함
 	private String memberPwdCheck;
 }
